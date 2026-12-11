@@ -4095,10 +4095,10 @@ i18next-cli@^1.20.1:
     ora "9.0.0"
     swc-walk "1.0.0"
 
-i18next-http-backend@^4.0.10:
-  version "4.0.10"
-  resolved "https://registry.yarnpkg.com/i18next-http-backend/-/i18next-http-backend-4.0.10.tgz#f16d8dc137dbbc9fd27508ca753fcec48b724a68"
-  integrity sha512-CfdQuwIVijbrS/fmiTAQYcYyje4nMbH9aIjKYhhm5bgVmWKWLOM1F7qrA1o63Jl1JxQcRjdtWhKlvDzyqV9aPg==
+i18next-http-backend@^4.1.2:
+  version "4.1.3"
+  resolved "https://registry.yarnpkg.com/i18next-http-backend/-/i18next-http-backend-4.1.3.tgz#0fccbdd65fbf7f256f20d14add00b71be4a9a94f"
+  integrity sha512-f1/4dPkiIm8jko+iq88OfBNbkHw3reiVSJG+N46s2+slDDheg23WVHU+HYSCrZ7Om+WfQ6F0XAKxEUwXHOuh6A==
 
 i18next-resources-for-ts@1.7.4:
   version "1.7.4"
