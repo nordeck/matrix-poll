@@ -16,7 +16,7 @@
 
 import { WidgetApiMockProvider } from '@matrix-widget-toolkit/react';
 import { MockedWidgetApi, mockWidgetApi } from '@matrix-widget-toolkit/testing';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import axe from 'axe-core';
 import { ComponentType, PropsWithChildren, useMemo } from 'react';
 import { Provider } from 'react-redux';
@@ -68,7 +68,7 @@ describe('<PollInfosIcons/>', () => {
     ).toBeInTheDocument();
 
     expect(
-      within(list).getByRole('listitem', { name: /0 voting persons/i }),
+      await within(list).findByRole('listitem', { name: /0 voting persons/i }),
     ).toBeInTheDocument();
   });
 
@@ -172,9 +172,11 @@ describe('<PollInfosIcons/>', () => {
       within(list).getByRole('listitem', { name: /0 voters/i }),
     ).toBeInTheDocument();
 
-    expect(
-      within(list).queryByRole('listitem', { name: /Votes loading/i }),
-    ).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        within(list).queryByRole('listitem', { name: /Votes loading/i }),
+      ).not.toBeInTheDocument();
+    });
 
     expect(
       within(list).queryByRole('listitem', { name: /0 voting persons/i }),

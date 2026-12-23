@@ -109,7 +109,7 @@ describe('<PollsListFinished/>', () => {
     );
 
     expect(
-      within(finishedPollListItem).getByRole('button', {
+      await within(finishedPollListItem).findByRole('button', {
         name: 'See result',
       }),
     ).toHaveAccessibleDescription('Another Title');

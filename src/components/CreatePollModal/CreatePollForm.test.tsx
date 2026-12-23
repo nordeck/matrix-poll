@@ -378,12 +378,14 @@ describe('<CreatePollForm>', () => {
     const itemAlice = within(redPartyList).getByRole('listitem', {
       name: /alice/i,
     });
-    expect(
-      within(itemAlice).getByRole('combobox', {
-        name: /attendance/i,
-        description: /alice/i,
-      }),
-    ).toHaveValue('Present');
+    await waitFor(() => {
+      expect(
+        within(itemAlice).getByRole('combobox', {
+          name: /attendance/i,
+          description: /alice/i,
+        }),
+      ).toHaveValue('Present');
+    });
 
     const itemBob = within(redPartyList).getByRole('listitem', {
       name: /bob/i,
@@ -432,9 +434,11 @@ describe('<CreatePollForm>', () => {
     const itemAlice = within(redPartyList).getByRole('listitem', {
       name: /alice/i,
     });
-    expect(
-      within(itemAlice).getByRole('combobox', { name: /attendance/i }),
-    ).toHaveValue('Present');
+    await waitFor(() => {
+      expect(
+        within(itemAlice).getByRole('combobox', { name: /attendance/i }),
+      ).toHaveValue('Present');
+    });
 
     const itemBob = within(redPartyList).getByRole('listitem', {
       name: /bob/i,
@@ -900,9 +904,11 @@ describe('<CreatePollForm>', () => {
       name: /bob/i,
     });
 
-    expect(
-      within(itemBob).getByRole('combobox', { expanded: false }),
-    ).toHaveValue('Absent');
+    await waitFor(() => {
+      expect(
+        within(itemBob).getByRole('combobox', { expanded: false }),
+      ).toHaveValue('Absent');
+    });
 
     expect(onPollChange).toHaveBeenLastCalledWith(
       mockPoll({
