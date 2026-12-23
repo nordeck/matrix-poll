@@ -170,7 +170,7 @@ describe('<PollsListOngoing>', () => {
     );
 
     expect(
-      within(activePollListItem).getByRole('button', {
+      await within(activePollListItem).findByRole('button', {
         name: 'More settings',
         description: 'Test poll open and visible',
       }),
@@ -266,13 +266,15 @@ describe('<PollsListOngoing>', () => {
 
     // poll icon type
     expect(
-      within(pollItem).getByRole('listitem', { name: /Open/i }),
+      await within(pollItem).findByRole('listitem', { name: /Open/i }),
     ).toBeInTheDocument();
     expect(
       within(pollItem).getByRole('listitem', { name: /4 voters/i }),
     ).toBeInTheDocument();
     expect(
-      within(pollItem).getByRole('listitem', { name: /0 voting persons/i }),
+      await within(pollItem).findByRole('listitem', {
+        name: /0 voting persons/i,
+      }),
     ).toBeInTheDocument();
 
     // poll question
@@ -308,7 +310,7 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).getByRole('button', { name: /See Live Result/i }),
+      await within(pollItem).findByRole('button', { name: /See Live Result/i }),
     ).toBeInTheDocument();
 
     expect(
@@ -333,12 +335,12 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).queryByRole('button', { name: /See Live Result/i }),
-    ).not.toBeInTheDocument();
+      await within(pollItem).findByRole('button', { name: /vote/i }),
+    ).toBeInTheDocument();
 
     expect(
-      within(pollItem).getByRole('button', { name: /vote/i }),
-    ).toBeInTheDocument();
+      within(pollItem).queryByRole('button', { name: /See Live Result/i }),
+    ).not.toBeInTheDocument();
   });
 
   it('should show vote form and no live result button if the poll type is secret and the user can vote', async () => {
@@ -364,12 +366,12 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).queryByRole('button', { name: /See Live Result/i }),
-    ).not.toBeInTheDocument();
+      await within(pollItem).findByRole('button', { name: /vote/i }),
+    ).toBeInTheDocument();
 
     expect(
-      within(pollItem).getByRole('button', { name: /vote/i }),
-    ).toBeInTheDocument();
+      within(pollItem).queryByRole('button', { name: /See Live Result/i }),
+    ).not.toBeInTheDocument();
   });
 
   it('should show and submit vote form if the poll is open and user can vote', async () => {
@@ -382,7 +384,7 @@ describe('<PollsListOngoing>', () => {
       name: 'Test poll open and visible',
     });
 
-    const radioGroup = within(pollItem).getByRole('radiogroup', {
+    const radioGroup = await within(pollItem).findByRole('radiogroup', {
       name: /answer/i,
     });
     expect(radioGroup).toHaveAccessibleDescription('My Question');
@@ -440,7 +442,9 @@ describe('<PollsListOngoing>', () => {
       name: 'Test poll open and visible',
     });
 
-    expect(within(pollItem).getByText(/Your Answer:/i)).toBeInTheDocument();
+    expect(
+      await within(pollItem).findByText(/Your Answer:/i),
+    ).toBeInTheDocument();
 
     expect(within(pollItem).getByText(/No/i)).toBeInTheDocument();
 
@@ -478,7 +482,9 @@ describe('<PollsListOngoing>', () => {
       name: 'Test poll secret and visible',
     });
 
-    expect(within(pollItem).getByText(/Your Answer:/i)).toBeInTheDocument();
+    expect(
+      await within(pollItem).findByText(/Your Answer:/i),
+    ).toBeInTheDocument();
 
     expect(within(pollItem).getByText(/No/i)).toBeInTheDocument();
 
@@ -509,6 +515,10 @@ describe('<PollsListOngoing>', () => {
       name: 'Test poll open and visible',
     });
     expect(
+      await within(pollItem).findByRole('button', { name: /See Live Result/i }),
+    ).toBeInTheDocument();
+
+    expect(
       within(pollItem).queryByRole('button', { name: /vote/i }),
     ).not.toBeInTheDocument();
 
@@ -517,10 +527,6 @@ describe('<PollsListOngoing>', () => {
         /You will see the result when the voting ends./i,
       ),
     ).not.toBeInTheDocument();
-
-    expect(
-      within(pollItem).getByRole('button', { name: /See Live Result/i }),
-    ).toBeInTheDocument();
   });
 
   it('should show live result button if the poll is open, visible, the user is a guest and no one has voted', async () => {
@@ -540,14 +546,14 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).queryByRole('button', { name: /vote/i }),
-    ).not.toBeInTheDocument();
-
-    expect(
-      within(pollItem).getByText(
+      await within(pollItem).findByText(
         /You will see the result as soon as a first vote has been cast./i,
       ),
     ).toBeInTheDocument();
+
+    expect(
+      within(pollItem).queryByRole('button', { name: /vote/i }),
+    ).not.toBeInTheDocument();
 
     expect(
       within(pollItem).queryByRole('button', { name: /See Live Result/i }),
@@ -571,14 +577,14 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).queryByRole('button', { name: /vote/i }),
-    ).not.toBeInTheDocument();
-
-    expect(
-      within(pollItem).getByText(
+      await within(pollItem).findByText(
         /You will see the result when the voting ends./i,
       ),
     ).toBeInTheDocument();
+
+    expect(
+      within(pollItem).queryByRole('button', { name: /vote/i }),
+    ).not.toBeInTheDocument();
 
     expect(
       within(pollItem).queryByRole('button', { name: /See Live Result/i }),
@@ -608,14 +614,14 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).queryByRole('button', { name: /vote/i }),
-    ).not.toBeInTheDocument();
-
-    expect(
-      within(pollItem).getByText(
+      await within(pollItem).findByText(
         /You will see the result when the voting ends./i,
       ),
     ).toBeInTheDocument();
+
+    expect(
+      within(pollItem).queryByRole('button', { name: /vote/i }),
+    ).not.toBeInTheDocument();
 
     expect(
       within(pollItem).queryByRole('button', { name: /See Live Result/i }),
@@ -645,14 +651,14 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
-      within(pollItem).queryByRole('button', { name: /vote/i }),
-    ).not.toBeInTheDocument();
-
-    expect(
-      within(pollItem).getByText(
+      await within(pollItem).findByText(
         /You will see the result as soon as a first vote has been cast./i,
       ),
     ).toBeInTheDocument();
+
+    expect(
+      within(pollItem).queryByRole('button', { name: /vote/i }),
+    ).not.toBeInTheDocument();
 
     expect(
       within(pollItem).queryByRole('button', { name: /See Live Result/i }),
@@ -683,6 +689,10 @@ describe('<PollsListOngoing>', () => {
     });
 
     expect(
+      await within(pollItem).findByRole('button', { name: /See Live Result/i }),
+    ).not.toBeDisabled();
+
+    expect(
       within(pollItem).queryByRole('button', { name: /vote/i }),
     ).not.toBeInTheDocument();
 
@@ -691,10 +701,6 @@ describe('<PollsListOngoing>', () => {
         /You will see the result when the voting ends./i,
       ),
     ).not.toBeInTheDocument();
-
-    expect(
-      within(pollItem).getByRole('button', { name: /See Live Result/i }),
-    ).not.toBeDisabled();
   });
 
   it('should show live result button if the user can not create poll, the poll is open, invisible and someone has voted', async () => {
@@ -720,11 +726,11 @@ describe('<PollsListOngoing>', () => {
       name: 'Test poll open and invisible',
     });
 
+    expect(await within(pollItem).findByText(/yes/i)).toBeInTheDocument();
+
     expect(
       within(pollItem).queryByRole('button', { name: /vote/i }),
     ).not.toBeInTheDocument();
-
-    expect(within(pollItem).getByText(/yes/i)).toBeInTheDocument();
 
     expect(
       within(pollItem).getByRole('button', { name: /See Live Result/i }),
@@ -782,7 +788,9 @@ describe('<PollsListOngoing>', () => {
     });
 
     await userEvent.click(
-      within(activePollListItem).getByRole('button', { name: 'More settings' }),
+      await within(activePollListItem).findByRole('button', {
+        name: 'More settings',
+      }),
     );
 
     const menu = screen.getByRole('menu', { name: 'More settings' });
@@ -840,7 +848,9 @@ describe('<PollsListOngoing>', () => {
     });
 
     await userEvent.click(
-      within(activePollListItem).getByRole('button', { name: 'More settings' }),
+      await within(activePollListItem).findByRole('button', {
+        name: 'More settings',
+      }),
     );
 
     const menu = screen.getByRole('menu', { name: 'More settings' });
@@ -878,9 +888,10 @@ describe('<PollsListOngoing>', () => {
       name: 'Test poll open and visible',
     });
 
-    const moreSettingsButton = within(activePollListItem).getByRole('button', {
-      name: 'More settings',
-    });
+    const moreSettingsButton = await within(activePollListItem).findByRole(
+      'button',
+      { name: 'More settings' },
+    );
 
     widgetApi.mockSendStateEvent(
       mockPowerLevelsEvent({ content: { users_default: 0 } }),

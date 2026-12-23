@@ -166,7 +166,7 @@ describe('<PollCard/>', () => {
       screen.findByRole('listitem', { name: /3 voters/i }),
     ).resolves.toBeInTheDocument();
     expect(
-      screen.getByRole('listitem', { name: /3 voting persons/i }),
+      await screen.findByRole('listitem', { name: /3 voting persons/i }),
     ).toBeInTheDocument();
   });
 
@@ -225,7 +225,7 @@ describe('<PollCard/>', () => {
       screen.findByRole('listitem', { name: /2 voters/i }),
     ).resolves.toBeInTheDocument();
     expect(
-      screen.getByRole('listitem', { name: /0 voting persons/i }),
+      await screen.findByRole('listitem', { name: /0 voting persons/i }),
     ).toBeInTheDocument();
   });
 });
