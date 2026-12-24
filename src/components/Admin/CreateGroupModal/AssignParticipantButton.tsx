@@ -27,6 +27,7 @@ import {
 } from '@mui/material';
 import {
   HTMLAttributes,
+  Key,
   ReactNode,
   SyntheticEvent,
   useCallback,
@@ -100,7 +101,7 @@ export function AssignParticipantButton({
 
   const handleRenderOption = useCallback(
     (
-      props: HTMLAttributes<HTMLLIElement>,
+      { key, ...props }: HTMLAttributes<HTMLLIElement> & { key: Key },
       event: StateEvent<RoomMemberStateEventContent>,
     ): ReactNode => {
       return (
