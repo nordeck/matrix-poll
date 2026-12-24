@@ -31,10 +31,10 @@
     "react-beautiful-dnd": "^13.1.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^18.0.3",
-    "react-lines-ellipsis": "^0.15.4",
-    "react-redux": "^9.2.0",
+    "react-lines-ellipsis": "^0.16.1",
+    "react-redux": "^9.3.1",
     "react-router": "^7.18.8",
-    "react-use": "^17.5.0",
+    "react-use": "^17.5.1",
     "redux": "^5.0.1",
     "rxjs": "^7.8.2",
     "uuid": "^14.0.3"
