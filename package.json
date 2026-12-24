@@ -11,7 +11,7 @@
     "@carbon/import-once": "^10.7.0",
     "@carbon/styles": "^1.87.0",
     "@matrix-widget-toolkit/api": "^5.1.1",
-    "@matrix-widget-toolkit/mui": "^2.2.3",
+    "@matrix-widget-toolkit/mui": "^2.2.4",
     "@matrix-widget-toolkit/react": "^2.1.3",
     "@mui/icons-material": "^6.5.0",
     "@mui/material": "^6.5.0",

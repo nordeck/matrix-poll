@@ -1039,7 +1039,7 @@
   dependencies:
     joi "^18.3.2"
 
-"@matrix-widget-toolkit/mui@^2.2.3":
+"@matrix-widget-toolkit/mui@^2.2.4":
   version "2.2.4"
   resolved "https://registry.yarnpkg.com/@matrix-widget-toolkit/mui/-/mui-2.2.4.tgz#c0ea555bbf05ec6322e75883fa795628a3ad3225"
   integrity sha512-qNkoZ7ueUR8fHtQViN1JGdNWlvrGD2eNlhZwJQB4aq4Q0Oc1sKZZsiA8xDiZF8WzS0oMrhpnZT7QZaSKsAEuDg==
