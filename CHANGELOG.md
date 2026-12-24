@@ -1,5 +1,14 @@
 # @nordeck/matrix-poll-widget
 
+## 1.6.5
+
+### Patch Changes
+
+- dc9aa8c: Update `react-router` to 7.
+- ab20a64: Update MUI to 6 to match toolkit.
+- d133d10: Update `i18next` dependencies.
+- dc9aa8c: Update `joi` to 18.
+
 ## 1.6.4
 
 ### Patch Changes
