@@ -1005,17 +1005,7 @@
     globby "^11.0.0"
     read-yaml-file "^1.1.0"
 
-"@matrix-widget-toolkit/api@^5.1.0", "@matrix-widget-toolkit/api@^5.1.1":
-  version "5.1.1"
-  resolved "https://registry.yarnpkg.com/@matrix-widget-toolkit/api/-/api-5.1.1.tgz#2f8e4cc0336dce7b7a675999b9e16584d8731f71"
-  integrity sha512-hKLIvTA8YvmnLHq7l9QKhc3gQbENe2kLGjBtYvFMRUKrk/6zAz5o1SQrywKw+jtO5hdyx967ZVui/SiZldnPDQ==
-  dependencies:
-    "@matrix-widget-toolkit/events" "^1.0.0"
-    matrix-widget-api "^1.18.0"
-    qs "^6.16.0"
-    rxjs "^7.8.2"
-
-"@matrix-widget-toolkit/api@^5.2.0":
+"@matrix-widget-toolkit/api@^5.1.0", "@matrix-widget-toolkit/api@^5.1.1", "@matrix-widget-toolkit/api@^5.2.0":
   version "5.2.0"
   resolved "https://registry.yarnpkg.com/@matrix-widget-toolkit/api/-/api-5.2.0.tgz#c3e823837dd4aede8ac1c778ea6576c47a307852"
   integrity sha512-TrRxb2w2ivBnnpMtWpS5JHO5xus1q4OQx5M1LOlmn+VY+Rqh/eA13G4UPy3ZkepHaaanVAPK7T0MTqUMTDnwYw==
@@ -1024,13 +1014,6 @@
     matrix-widget-api "^1.18.0"
     qs "^6.17.1"
     rxjs "^7.8.2"
-
-"@matrix-widget-toolkit/events@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@matrix-widget-toolkit/events/-/events-1.0.0.tgz#863fc4facb295a42b4be2d98aac8f4711c90fd13"
-  integrity sha512-1kr3UsmCGnImuUxbBa3XSW3Jrp/GAIFnFZKLHWN04JbCm5MIyIbBfsJk02AK8ZhkP9i6nKSo3eYHerxlIPZMzA==
-  dependencies:
-    joi "^17.13.6"
 
 "@matrix-widget-toolkit/events@^1.1.0":
   version "1.1.0"
@@ -3935,14 +3918,7 @@ hyphenate-style-name@^1.0.3:
   resolved "https://registry.yarnpkg.com/hyphenate-style-name/-/hyphenate-style-name-1.0.4.tgz#691879af8e220aea5750e8827db4ef62a54e361d"
   integrity sha512-ygGZLjmXfPHj+ZWh6LwbC37l43MhfztxetbFCoYTM2VjkIUpeHgSNn7QIyVFj7YQ1Wl9Cbw5sholVJPzWvC2MQ==
 
-i18next-browser-languagedetector@^8.3.0:
-  version "8.3.1"
-  resolved "https://registry.yarnpkg.com/i18next-browser-languagedetector/-/i18next-browser-languagedetector-8.3.1.tgz#5197f2df07fdd48c128a0517707cf81ac3ed0f3a"
-  integrity sha512-W7dfKWlmaxuy5zsKsu8vKm7SQ0R6T1Tw7XRMKCh3bt98q9m5Q73GKF1PiqtvcwzC+AZvfUCugbfcIYQkDfHeAg==
-  dependencies:
-    "@babel/runtime" "^7.29.2"
-
-i18next-browser-languagedetector@^8.3.2:
+i18next-browser-languagedetector@^8.3.0, i18next-browser-languagedetector@^8.3.2:
   version "8.3.2"
   resolved "https://registry.yarnpkg.com/i18next-browser-languagedetector/-/i18next-browser-languagedetector-8.3.2.tgz#ff76704c3075bd4e3114d5239a6338001c36cab1"
   integrity sha512-7doIITUG/Qo7ZPcZa8aRGkGP7XfnzFJGcoy7GbKVBjwt9kOyJX278+U5rRT2Gw5b3d2wvHh9UfiU+mWib6CINA==
@@ -4391,7 +4367,7 @@ jiti@2.6.1:
   resolved "https://registry.yarnpkg.com/jiti/-/jiti-2.6.1.tgz#178ef2fc9a1a594248c20627cd820187a4d78d92"
   integrity sha512-ekilCSN1jwRvIbgeg/57YFh8qQDNbwDb9xT/qu2DAHbFFZUicIl4ygVaAvzveMhMVr3LnpSKTNnwt8PoOfmKhQ==
 
-joi@^17.13.6, joi@^17.13.9:
+joi@^17.13.9:
   version "17.13.9"
   resolved "https://registry.yarnpkg.com/joi/-/joi-17.13.9.tgz#d763ef4b1e992a5e39fb36f2018671e489ca53e8"
   integrity sha512-llFCT2rVtfwgBCaIqxtjim+iHqrgss4ONiGSYiiGH9jnjWq90ppSRffqmqKvwpa8W+YfILyQV6XyGcegXX2T4g==
@@ -5267,14 +5243,6 @@ punycode@^2.1.0:
   version "2.1.1"
   resolved "https://registry.yarnpkg.com/punycode/-/punycode-2.1.1.tgz#b58b010ac40c22c5657616c8d2c2c02c7bf479ec"
   integrity sha512-XRsRjdf+j5ml+y/6GKHPZbrF/8p2Yga0JPtdqTIY2Xe5ohJPD9saDJJLPvp9+NSBprVvevdXZybnj2cv8OEd0A==
-
-qs@^6.16.0:
-  version "6.17.1"
-  resolved "https://registry.yarnpkg.com/qs/-/qs-6.17.1.tgz#43ac71d29ca0e9d0eed16a218e35b6cde5628e81"
-  integrity sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==
-  dependencies:
-    es-define-property "^1.0.1"
-    side-channel "^1.1.1"
 
 qs@^6.17.1:
   version "6.17.2"
