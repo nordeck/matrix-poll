@@ -16,7 +16,7 @@
 
 import { Box } from '@mui/material';
 import { useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router';
 import { PollPanel } from './components';
 import { AdminPanel } from './components/Admin/AdminPanel';
 import { CreateGroupModal } from './components/Admin/CreateGroupModal/CreateGroupModal';
