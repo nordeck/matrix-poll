@@ -23,7 +23,13 @@ import {
 } from '@mui/material';
 import { unstable_useId as useId } from '@mui/utils';
 import { isEqual } from 'lodash';
-import { HTMLAttributes, SyntheticEvent, useCallback, useMemo } from 'react';
+import {
+  HTMLAttributes,
+  Key,
+  SyntheticEvent,
+  useCallback,
+  useMemo,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { PollGroup, VotingRight } from '../../model';
 import {
@@ -132,8 +138,11 @@ export const VotingRightDropdown = ({
   );
 
   const renderOption = useCallback(
-    (props: HTMLAttributes<HTMLLIElement>, option: VotingRight) => (
-      <Box component="li" {...props}>
+    (
+      { key, ...props }: HTMLAttributes<HTMLLIElement> & { key: Key },
+      option: VotingRight,
+    ) => (
+      <Box component="li" key={key} {...props}>
         <VotingRightView votingRight={option} />
       </Box>
     ),

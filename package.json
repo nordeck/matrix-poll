@@ -13,10 +13,9 @@
     "@matrix-widget-toolkit/api": "^5.1.1",
     "@matrix-widget-toolkit/mui": "^2.2.2",
     "@matrix-widget-toolkit/react": "^2.1.2",
-    "@mui/icons-material": "^5.15.6",
-    "@mui/lab": "^5.0.0-alpha.154",
-    "@mui/material": "^5.14.10",
-    "@mui/utils": "^5.15.6",
+    "@mui/icons-material": "^6.5.0",
+    "@mui/material": "^6.5.0",
+    "@mui/utils": "^6.4.9",
     "@reduxjs/toolkit": "^2.11.2",
     "d3": "^7.8.5",
     "i18next": "^23.16.8",
@@ -83,6 +82,9 @@
     "vite": "^8.3.5",
     "vitest": "^5.0.1",
     "yarn-deduplicate": "^6.0.2"
+  },
+  "resolutions": {
+    "react-is": "^18.3.1"
   },
   "engines": {
     "node": ">=20",

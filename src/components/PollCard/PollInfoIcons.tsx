@@ -125,7 +125,11 @@ export const PollInfoIcons = ({ pollId, showVotes }: IInfosIconsProps) => {
       component="ul"
       direction="row"
       divider={
-        <Typography aria-hidden="true" color="text.secondary" component="li">
+        <Typography
+          aria-hidden="true"
+          component="li"
+          sx={{ color: 'text.secondary' }}
+        >
           |
         </Typography>
       }

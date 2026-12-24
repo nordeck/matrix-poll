@@ -182,9 +182,11 @@ describe('<CreatePollForm>', () => {
       initialSelectionEnd: 2,
     });
 
-    await userEvent.click(
-      screen.getByRole('button', { name: /poll type open/i }),
-    );
+    const pollTypeCombobox = screen.getByRole('combobox', {
+      name: 'Poll type',
+    });
+    expect(pollTypeCombobox).toHaveTextContent('Open');
+    await userEvent.click(pollTypeCombobox);
     const pollTypeListbox = screen.getByRole('listbox', { name: /poll type/i });
     await userEvent.click(
       within(pollTypeListbox).getByRole('option', { name: /by name/i }),
@@ -267,8 +269,8 @@ describe('<CreatePollForm>', () => {
       }),
     ).toHaveValue(50000);
     expect(
-      screen.getByRole('button', { name: /poll type by name/i }),
-    ).toBeInTheDocument();
+      screen.getByRole('combobox', { name: 'Poll type' }),
+    ).toHaveTextContent('By Name');
     expect(
       screen.getByRole('checkbox', {
         name: /display live results/i,

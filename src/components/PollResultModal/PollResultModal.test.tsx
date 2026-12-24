@@ -229,7 +229,7 @@ describe('<PollResultModal/>', () => {
     });
 
     await userEvent.click(
-      within(dialog).getByRole('button', { name: /result display mode/i }),
+      within(dialog).getByRole('combobox', { name: /result display mode/i }),
     );
     await userEvent.click(
       screen.getByRole('option', { name: /result by group/i }),

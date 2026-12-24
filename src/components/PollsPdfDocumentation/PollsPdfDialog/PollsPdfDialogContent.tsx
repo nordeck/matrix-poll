@@ -15,8 +15,7 @@
  */
 
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
-import { LoadingButton } from '@mui/lab';
-import { Alert, Tooltip, Typography } from '@mui/material';
+import { Alert, Button, Tooltip, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import useId from '@mui/utils/useId';
 import { useTranslation } from 'react-i18next';
@@ -62,7 +61,7 @@ export function PollsPdfDialogContent({
           <>{description}</>
         }
       >
-        <LoadingButton
+        <Button
           aria-describedby={descriptionId}
           component="a"
           disabled={error}
@@ -78,7 +77,7 @@ export function PollsPdfDialogContent({
           variant="outlined"
         >
           {t('pollsPdfDialog.download', 'Download')}
-        </LoadingButton>
+        </Button>
       </Tooltip>
     </>
   );
